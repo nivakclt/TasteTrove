@@ -1,0 +1,13 @@
+.pnf-page {
+  min-height: 80vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #f8f9fa;
+}
+
+.error-code {
+  font-size: 120px;
+  font-weight: bold;
+  color: #ffc107;
+}
