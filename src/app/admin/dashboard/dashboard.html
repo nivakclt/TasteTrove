@@ -1,41 +1,107 @@
-<div class="container-fluid" style="min-height: 100vh;">
-    <div class="row">
-        <div class="col-md-3">
-            <app-sidebar></app-sidebar>
-        </div>
 
-        <div class="col-md-9">
-            <h2 class="display-4 bg-success text-white p-2">
-                Dashboard
-            </h2>
+<div class="dashboard-wrapper">
+    <div class="dashboard-sidebar">
+        <app-sidebar></app-sidebar>
+    </div>
 
-            <div class="row g-2">
-                <div class="col-md-3 m-2 d-flex justify-content-center align-items-center bg-danger rounded">
-                    <h3>Users <span>8</span></h3>
+    <main class="dashboard-content">
+
+        <header class="dashboard-header">
+            <div>
+                <span class="eyebrow">TASTE TROVE / ADMINISTRATION</span>
+                <h1>Dashboard<span>.</span></h1>
+                <p>Welcome back! Here's what's happening in your kitchen.</p>
+            </div>
+
+            <div class="header-date">
+                <span>YOUR WORKSPACE</span>
+                <strong>Overview</strong>
+            </div>
+        </header>
+
+        <section class="stats-grid">
+
+            <div class="stat-card users">
+                <div class="stat-top">
+                    <span>01 / COMMUNITY</span>
+                    <div class="stat-icon">♙</div>
                 </div>
-
-                <div class="col-md-3 d-flex m-2 justify-content-center align-items-center bg-info rounded">
-                    <h3>Feedback <span>8</span></h3>
-                </div>
-
-                <div class="col-md-3 m-2 d-flex justify-content-center align-items-center bg-warning rounded">
-                    <h3>Downloads <span>8</span></h3>
-                </div>
-
-                <div class="col-md-3 m-2 d-flex justify-content-center align-items-center bg-primary rounded">
-                    <h3>Users <span>8</span></h3>
+                <h3>Users</h3>
+                <div class="stat-bottom">
+                    <strong>8</strong>
+                    <span>Registered members</span>
                 </div>
             </div>
 
-            <div class="row">
-                <div class="col-md-6">
-                    Calendar
+            <div class="stat-card feedback">
+                <div class="stat-top">
+                    <span>02 / VOICES</span>
+                    <div class="stat-icon">✳</div>
+                </div>
+                <h3>Feedback</h3>
+                <div class="stat-bottom">
+                    <strong>8</strong>
+                    <span>Received responses</span>
+                </div>
+            </div>
+
+            <div class="stat-card downloads">
+                <div class="stat-top">
+                    <span>03 / ACTIVITY</span>
+                    <div class="stat-icon">↓</div>
+                </div>
+                <h3>Downloads</h3>
+                <div class="stat-bottom">
+                    <strong>8</strong>
+                    <span>Total downloads</span>
+                </div>
+            </div>
+
+            <div class="stat-card recipes">
+                <div class="stat-top">
+                    <span>04 / COLLECTION</span>
+                    <div class="stat-icon">✿</div>
+                </div>
+                <h3>Recipes</h3>
+                <div class="stat-bottom">
+                    <strong>8</strong>
+                    <span>Recipe collection</span>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="analytics-grid">
+
+            <div class="dashboard-panel calendar-panel">
+                <div class="panel-heading">
+                    <div>
+                        <span class="eyebrow">PLAN YOUR DAY</span>
+                        <h2>Calendar</h2>
+                    </div>
+                    <span class="panel-decoration">✳</span>
                 </div>
 
-                <div class="col-md-6">
+                <div class="panel-body">
+                    Calendar
+                </div>
+            </div>
+
+            <div class="dashboard-panel graph-panel">
+                <div class="panel-heading">
+                    <div>
+                        <span class="eyebrow">INSIGHTS & ACTIVITY</span>
+                        <h2>Graph</h2>
+                    </div>
+                    <span class="panel-decoration">↗</span>
+                </div>
+
+                <div class="panel-body">
                     Graph
                 </div>
             </div>
-        </div>
-    </div>
+
+        </section>
+
+    </main>
 </div>

@@ -1,76 +1,146 @@
 <app-header></app-header>
 
-<!-- recipes -->
-<div class="container-fluid" style="min-height: 80vh;">
-  <div class="row">
+<main class="recipes-page">
 
-    <div class="col-sm-12 col-md-3 p-2 border-end">
-      <h4 class="mt-3">Filters</h4>
+  <div class="container-fluid recipes-container">
+    <div class="row g-4">
 
-      <button class="btn w-100 my-2">All</button>
+      <!-- FILTER SIDEBAR -->
+      <div class="col-sm-12 col-md-3 p-2">
+        <aside class="filter-panel">
 
-      <!-- cuisine filter -->
-      <button
-        class="btn w-100 mb-2"
-        type="button"
-        data-bs-toggle="collapse"
-        data-bs-target="#cuisine"
-        aria-expanded="false"
-        aria-controls="cuisine"
-      >
-        Cuisine <i class="fa-solid fa-chevron-down text-dark"></i>
-      </button>
-
-      <div class="collapse" id="cuisine">
-        <div class="card card-body">
-          Cuisine Filters
-        </div>
-      </div>
-
-      <!-- meal types filter -->
-      <button
-        class="btn w-100 mb-2"
-        type="button"
-        data-bs-toggle="collapse"
-        data-bs-target="#meal"
-        aria-expanded="false"
-        aria-controls="meal"
-      >
-        Meals <i class="fa-solid fa-chevron-down text-dark"></i>
-      </button>
-
-      <div class="collapse" id="meal">
-        <div class="card card-body">
-          Meal Filters
-        </div>
-      </div>
-
-    </div>
-
-    <!-- recipes -->
-       <div class="col-sm-12 col-md-9 p-2">
-      <div class="d-flex justify-content-between align-items-center">
-        <h4 class="display-4">Recipes</h4>
-        <div class="w-50">
-          <input type="search" placeholder="Enter keyword to search" class="form-control" />
-        </div>
-      </div>
-      <div class="d-flex justify-content-around flex-wrap gap-2 mt-5">
-        <div class="card" style="width: 18rem">
-          <img
-            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQjILHqf6lDFKZHYXcAPx4OPJu6nDdCyxI4iplW2pRpnRvU4qQilweXihA&s=10"
-            class="card-img-top"
-            height="300px"
-            alt="biriyani"
-          />
-          <div class="card-body">
-            <h5 class="card-title">Biriyani</h5>
-            <p class="card-text">Indian</p>
+          <div class="filter-heading">
+            <div>
+              <span class="filter-eyebrow">REFINE YOUR SEARCH</span>
+              <h4>Filters</h4>
+            </div>
+            <div class="filter-icon">
+              <i class="fa-solid fa-sliders"></i>
+            </div>
           </div>
+
+          <button class="btn w-100 my-2 filter-all">
+            <i class="fa-solid fa-border-all"></i>
+            All
+            <i class="fa-solid fa-arrow-right ms-auto"></i>
+          </button>
+
+          <!-- CUISINE FILTER -->
+          <button
+            class="btn w-100 mb-2 filter-option"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#cuisine"
+            aria-expanded="false"
+            aria-controls="cuisine"
+          >
+            <span class="filter-option-icon">
+              <i class="fa-solid fa-earth-americas"></i>
+            </span>
+            Cuisine
+            <i class="fa-solid fa-chevron-down ms-auto"></i>
+          </button>
+
+          <div class="collapse" id="cuisine">
+            <div class="card card-body filter-collapse">
+              Cuisine Filters
+            </div>
+          </div>
+
+          <!-- MEAL TYPES FILTER -->
+          <button
+            class="btn w-100 mb-2 filter-option"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#meal"
+            aria-expanded="false"
+            aria-controls="meal"
+          >
+            <span class="filter-option-icon">
+              <i class="fa-solid fa-utensils"></i>
+            </span>
+            Meals
+            <i class="fa-solid fa-chevron-down ms-auto"></i>
+          </button>
+
+          <div class="collapse" id="meal">
+            <div class="card card-body filter-collapse">
+              Meal Filters
+            </div>
+          </div>
+
+          <div class="filter-decoration">
+            <i class="fa-solid fa-leaf"></i>
+          </div>
+
+        </aside>
+      </div>
+
+
+      <!-- RECIPES CONTENT -->
+      <div class="col-sm-12 col-md-9 p-2 recipes-content">
+
+        <!-- HEADER -->
+        <div class="recipes-toolbar">
+
+          <div class="recipes-title">
+            <span class="section-eyebrow">
+              <span></span> EXPLORE SOMETHING DELICIOUS
+            </span>
+            <h4 class="display-4">Recipes<span>.</span></h4>
+          </div>
+
+          <div class="search-wrapper">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input
+              type="search"
+              placeholder="Enter keyword to search"
+              class="form-control"
+            />
+          </div>
+
         </div>
+
+
+        <!-- RECIPE CARDS -->
+        <div class="recipe-list">
+
+          <div class="card recipe-card">
+
+            <div class="recipe-image-wrapper">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQjILHqf6lDFKZHYXcAPx4OPJu6nDdCyxI4iplW2pRpnRvU4qQilweXihA&s=10"
+                class="card-img-top"
+                height="300px"
+                alt="biriyani"
+              />
+
+              <span class="recipe-image-tag">
+                <i class="fa-solid fa-fire"></i>
+                Indian cuisine
+              </span>
+            </div>
+
+            <div class="card-body">
+              <span class="recipe-category">INDIAN</span>
+              <h5 class="card-title">Biriyani</h5>
+              <p class="card-text">
+                Indian
+              </p>
+              <div class="recipe-card-bottom">
+                <span>Discover the flavour</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
       </div>
     </div>
   </div>
-</div>
+
+</main>
 
 <app-footer></app-footer>

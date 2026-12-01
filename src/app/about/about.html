@@ -1,20 +1,31 @@
-<div class="row align-items-center">
-  <div class="col-md-6 bg-dark d-flex justify-content-center">
-    <img
-      src="https://rosepng.com/wp-content/uploads/2024/10/s11728_healthy_food_dish_isolated_on_white_background_-styli_170b6cc9-d8ba-46a5-89e5-537259b148f8_0-photoroom.png"
-      class="img-fluid"
-      style="max-height: 400px;"
-      alt="Healthy food dish">
-  </div>
-
-  <div class="col-md-6 p-4">
-    <h1 class="display-4">Welcome to CooksPedia</h1>
-    <p>
-      Discover 100+ recipes and learn easy ways to cook
-      your favorite dishes.
-    </p>
-    <a routerLink="/recipes" class="btn btn-primary">
-      Explore Recipes
-    </a>
-  </div>
+<app-header/>
+<div class="container-fluid about-page" style="min-height: 80vh;">
+    <div class="row about-hero-row align-items-center">
+        <div class="col-md-6 about-media-navy d-flex justify-content-center align-items-center py-4">
+            <img src="https://rosepng.com/wp-content/uploads/2024/10/s11728_healthy_food_dish_isolated_on_white_background_-styli_170b6cc9-d8ba-46a5-89e5-537259b148f8_0-photoroom.png" height="400px" alt="Healthy food dish" class="about-dish-img img-fluid">
+        </div>
+        <div class="col-md-6 about-intro-col d-flex flex-column justify-content-center p-4 p-md-5">
+            <span class="about-kicker">ABOUT US</span>
+            <h6 class="display-4 about-heading">Welcome To CooksPedia</h6>
+            <p class="about-lead">Discover 100+ recipes in your hand with the best recipes. Help you to find the easiest ways to cook</p>
+        </div>
+    </div>
+    <div class="row about-story-row align-items-center">
+        <div class="col-md-6 p-4 p-md-5 about-story-col">
+            <h3 class="about-subheading">About Us</h3>
+            <p class="about-body" style="text-align: justify;">
+                Lorem ipsum dolor sit, amet consectetur adipisicing elit. Omnis a, obcaecati distinctio nesciunt ea voluptates molestiae quibusdam ullam dicta, quae quos reiciendis rerum, veritatis at suscipit magnam itaque. Consequuntur, officia! Lorem, ipsum dolor sit amet consectetur adipisicing elit. Sunt fugiat temporibus placeat modi aperiam cum. Quasi necessitatibus esse possimus ea, perferendis hic et? Asperiores, voluptatem eum! Omnis cupiditate repellendus quibusdam!
+            </p>
+            <p class="about-body" style="text-align: justify;">
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Quis pariatur dolores quisquam numquam modi.
+                Qui, ullam illum? Eaque, corporis facere? Ducimus nostrum tempore inventore praesentium? Vel earum ipsa asperiores dolores.
+                Lorem ipsum dolor sit amet consectetur adipisicing elit.
+            </p>
+            <a routerLink="/" class="btn about-cta-btn">Click To Know More</a>
+        </div>
+        <div class="col-md-6 about-chef-col d-flex justify-content-center align-items-center py-4">
+            <img src="https://purepng.com/public/uploads/large/purepng.com-chefcheftrained-professional-cookfood-preparationkitchenchefsexperienced-1421526669381orqyr.png" height="450px" alt="Chef" class="about-chef-img img-fluid">
+        </div>
+    </div>
 </div>
+<app-footer/>

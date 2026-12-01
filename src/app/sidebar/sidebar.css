@@ -1,0 +1,168 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&display=swap');
+
+:host {
+  --navy: #000000;
+  --yellow: #ffd426;
+  --yellow-hover: #f2c100;
+  --yellow-tint: rgba(255, 212, 38, 0.16);
+  --border-yellow: rgba(255, 212, 38, 0.28);
+
+  display: inline-block;
+  font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+}
+
+/* Trigger Button */
+.edit-profile-trigger {
+  background-color: var(--yellow);
+  border: 1.5px solid var(--yellow);
+  color: var(--navy);
+  font-weight: 800;
+  font-size: 0.9rem;
+  padding: 9px 18px;
+  border-radius: 10px;
+  box-shadow: 0 6px 16px rgba(3, 5, 36, 0.24);
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
+}
+
+.edit-profile-trigger:hover,
+.edit-profile-trigger:focus {
+  background-color: var(--yellow-hover);
+  border-color: var(--yellow-hover);
+  color: var(--navy);
+}
+
+.edit-profile-trigger:active {
+  transform: translateY(1px);
+}
+
+/* Navy Offcanvas Drawer (#030524 + #ffd426) */
+.navy-offcanvas {
+  background-color: var(--navy);
+  color: var(--yellow);
+  border-right: 1.5px solid var(--border-yellow);
+  box-shadow: 16px 0 42px rgba(3, 5, 36, 0.45);
+}
+
+.navy-offcanvas .offcanvas-header {
+  padding: 20px 22px 16px;
+  border-bottom: 1px solid var(--border-yellow);
+  background-color: var(--navy-mid);
+  align-items: flex-start;
+}
+
+.offcanvas-eyebrow {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--navy);
+  background-color: var(--yellow);
+  padding: 2px 9px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+
+.navy-offcanvas .offcanvas-title {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--yellow);
+}
+
+.navy-close {
+  filter: invert(83%) sepia(56%) saturate(1394%) hue-rotate(355deg) brightness(103%) contrast(103%);
+  opacity: 0.88;
+}
+
+.navy-close:hover {
+  opacity: 1;
+}
+
+.navy-offcanvas .offcanvas-body {
+  padding: 24px 22px;
+  background-color: var(--navy);
+}
+
+/* Avatar Upload */
+.avatar-upload-label {
+  cursor: pointer;
+}
+
+.avatar-preview {
+  width: 200px;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: var(--navy-mid);
+  border: 3px solid var(--yellow);
+  box-shadow: 0 10px 24px rgba(3, 5, 36, 0.45);
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.avatar-upload-label:hover .avatar-preview {
+  transform: scale(1.03);
+  border-color: var(--yellow-hover);
+}
+
+.avatar-hint {
+  display: block;
+  text-align: center;
+  margin-top: 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: rgba(255, 212, 38, 0.78);
+}
+
+/* Username Input */
+.navy-input {
+  padding: 11px 14px;
+  font-family: inherit;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--yellow);
+  background-color: var(--navy-mid);
+  border: 1.5px solid var(--border-yellow);
+  border-radius: 10px;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.navy-input::placeholder {
+  color: rgba(255, 212, 38, 0.48);
+}
+
+.navy-input:hover {
+  border-color: var(--yellow);
+  background-color: var(--navy-soft);
+}
+
+.navy-input:focus {
+  color: var(--yellow);
+  background-color: var(--navy-soft);
+  border-color: var(--yellow);
+  box-shadow: 0 0 0 3px var(--yellow-tint);
+}
+
+/* Update Button */
+.navy-update-btn {
+  padding: 11px 18px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--navy);
+  background-color: var(--yellow);
+  border: 1.5px solid var(--yellow);
+  border-radius: 10px;
+  box-shadow: 0 6px 16px rgba(3, 5, 36, 0.35);
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+}
+
+.navy-update-btn:hover,
+.navy-update-btn:focus {
+  background-color: var(--yellow-hover);
+  border-color: var(--yellow-hover);
+  color: var(--navy);
+}
+
+.navy-update-btn:active {
+  transform: translateY(1px);
+}

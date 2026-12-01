@@ -1,0 +1,279 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&display=swap');
+
+:host {
+    --navy: #000000;
+
+  --yellow: #ffd426;
+  --yellow-hover: #f2c100;
+  --yellow-tint: rgba(255, 212, 38, 0.16);
+  --bg: #eef1f9;
+  --surface: #ffffff;
+  --surface-muted: #f4f6fc;
+  --text-secondary: #3c436b;
+  --border: rgba(3, 5, 36, 0.16);
+
+  display: block;
+  min-height: 100vh;
+  font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+  color: var(--navy);
+}
+
+.register-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 36px 16px;
+  background-color: var(--bg);
+}
+
+.register-card {
+  width: 100%;
+  max-width: 960px;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  overflow: hidden;
+  border-radius: 20px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 20px 48px rgba(3, 5, 36, 0.14);
+}
+
+.register-form {
+  padding: 40px 38px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-color: var(--surface);
+}
+
+.register-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--navy);
+  margin-bottom: 18px;
+}
+
+.register-brand i {
+  color: var(--navy-soft);
+}
+
+.register-form h2 {
+  margin: 0 0 6px;
+  font-size: 1.65rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--navy);
+}
+
+.subtitle {
+  margin: 0 0 22px;
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.register-form label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.register-form input {
+  width: 100%;
+  padding: 11px 14px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--navy);
+  background-color: var(--surface-muted);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.register-form input::placeholder {
+  color: #6b7299;
+}
+
+.register-form input:hover {
+  border-color: var(--navy-soft);
+  background-color: var(--surface);
+}
+
+.register-form input:focus {
+  border-color: var(--navy);
+  background-color: var(--surface);
+  box-shadow: 0 0 0 3px var(--yellow-tint);
+}
+
+.register-btn {
+  width: 100%;
+  margin-top: 6px;
+  padding: 12px 20px;
+  font-family: inherit;
+  font-size: 0.96rem;
+  font-weight: 800;
+  border: 1.5px solid var(--navy);
+  border-radius: 10px;
+  background-color: var(--navy);
+  color: var(--yellow);
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(3, 5, 36, 0.22);
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
+}
+
+.register-btn:hover {
+  background-color: var(--yellow);
+  border-color: var(--navy);
+  color: var(--navy);
+  box-shadow: 0 8px 20px rgba(3, 5, 36, 0.24);
+}
+
+.register-btn:active {
+  transform: translateY(1px);
+}
+
+.register-btn:focus-visible,
+.register-links a:focus-visible {
+  outline: 2.5px solid var(--navy);
+  outline-offset: 2px;
+}
+
+/* Right Navy + Yellow Info Panel */
+.register-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px 36px;
+  background-color: var(--navy);
+  color: var(--yellow);
+}
+
+.register-info h2 {
+  margin: 0 0 12px;
+  font-size: clamp(1.7rem, 3vw, 2.25rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.18;
+  color: var(--yellow);
+}
+
+.info-kicker {
+  display: inline-block;
+  align-self: flex-start;
+  margin: 0 0 20px;
+  padding: 5px 12px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--navy);
+  background-color: var(--yellow);
+  border-radius: 999px;
+}
+
+.register-info ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.register-info li {
+  padding: 10px 14px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--yellow);
+  background-color: rgba(255, 212, 38, 0.08);
+  border: 1px solid rgba(255, 212, 38, 0.24);
+  border-radius: 12px;
+}
+
+.register-info li::before {
+  content: '✦';
+  margin-right: 10px;
+  color: var(--yellow);
+}
+
+/* Footer Links */
+.register-links {
+  text-align: center;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.register-links p {
+  margin: 0 0 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.register-links p a {
+  color: var(--navy);
+  background-color: var(--yellow);
+  font-weight: 800;
+  text-decoration: none;
+  padding: 2px 8px;
+  border-radius: 6px;
+  margin-left: 4px;
+  transition: background-color 0.18s ease;
+}
+
+.register-links p a:hover {
+  background-color: var(--yellow-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.home-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 14px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--navy);
+  text-decoration: none;
+  border-radius: 8px;
+  transition: background-color 0.18s ease;
+}
+
+.home-link:hover {
+  background-color: var(--yellow-tint);
+}
+
+.register-error {
+  color: var(--navy);
+  background-color: var(--yellow-tint);
+  border-left: 3px solid var(--navy);
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin: 8px 0;
+}
+
+@media (max-width: 767.98px) {
+  .register-card {
+    grid-template-columns: 1fr;
+    max-width: 440px;
+  }
+
+  .register-form,
+  .register-info {
+    padding: 28px 22px;
+  }
+}

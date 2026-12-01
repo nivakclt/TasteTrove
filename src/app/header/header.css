@@ -1,57 +1,155 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&display=swap');
+
+:host {
+    --navy: #000000;
+
+  --yellow: #ffffff;
+  --yellow-hover: #ffffff;
+  --yellow-tint: rgba(255, 212, 38, 0.16);
+  --border-yellow: rgba(255, 212, 38, 0.28);
+
+  display: block;
+  font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+}
+
+/* Sticky Navy & Yellow Navbar */
 .main-navbar {
-  background-color: #103428;
-  padding: 12px 20px;
+  position: sticky;
+  top: 12px;
+  z-index: 1030;
+  margin: 12px auto 0;
+  max-width: 1240px;
+  padding: 0.5rem 0.55rem;
+  border-radius: 999px;
+  background-color: var(--navy);
+  border: 1.5px solid var(--border-yellow);
+  box-shadow: 0 12px 30px rgba(3, 5, 36, 0.24);
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
+/* Brand */
 .navbar-brand {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: 1.5rem;
+  color: var(--yellow);
+  letter-spacing: -0.015em;
+  font-size: 1.2rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.navbar-brand:hover,
+.navbar-brand:focus {
+  color: var(--yellow-hover);
+}
+
+.brand-icon {
+  color: var(--yellow);
+  font-size: 1.15rem;
+}
+
+/* Nav Links */
+.glass-link {
+  color: rgba(255, 212, 38, 0.84) !important;
   font-weight: 700;
-  color: white;
+  font-size: 0.94rem;
+  padding: 0.45rem 1rem !important;
+  border-radius: 999px;
+  transition: color 0.18s ease, background-color 0.18s ease;
 }
 
-.navbar-brand i {
-  color: #f59e0b;
-  margin-right: 5px;
+.glass-link:hover,
+.glass-link:focus {
+  color: var(--yellow) !important;
+  background-color: var(--yellow-tint);
 }
 
-.navbar-nav .nav-link {
-  color: #e2e8f0;
-  font-size: 1rem;
-  padding: 8px 14px;
+.glass-link.active {
+  color: var(--navy) !important;
+  background-color: var(--yellow);
+  font-weight: 800;
 }
 
-.navbar-nav .nav-link:hover,
-.navbar-nav .nav-link.active {
-  color: #f59e0b;
+/* Account Button */
+.glass-account-btn {
+  color: var(--yellow);
+  background-color: var(--navy-soft);
+  border: 1.5px solid var(--yellow);
+  border-radius: 999px;
+  padding: 0.42rem 1.05rem;
+  font-weight: 800;
+  font-size: 0.9rem;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
 }
 
-.search-form {
-  gap: 8px;
+.glass-account-btn:hover,
+.glass-account-btn:focus,
+.glass-account-btn.show {
+  color: var(--navy);
+  background-color: var(--yellow);
+  border-color: var(--yellow);
 }
 
-.search-form input {
-  min-width: 0;
+/* Dropdown Menu */
+.glass-dropdown {
+  margin-top: 0.65rem !important;
+  min-width: 195px;
+  padding: 0.5rem;
+  border-radius: 18px;
+  background-color: var(--navy);
+  border: 1.5px solid var(--border-yellow);
+  box-shadow: 0 16px 36px rgba(3, 5, 36, 0.32);
 }
 
-.dropdown-menu {
-  border-radius: 8px;
+.glass-dropdown-item {
+  color: var(--yellow);
+  border-radius: 999px;
+  padding: 0.48rem 0.95rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  transition: background-color 0.18s ease, color 0.18s ease;
 }
 
-.dropdown-item:hover {
-  background-color: #fef3c7;
+.glass-dropdown-item:hover,
+.glass-dropdown-item:focus {
+  color: var(--navy);
+  background-color: var(--yellow);
+  font-weight: 800;
 }
 
+.glass-divider {
+  border-top-color: var(--border-yellow);
+  margin: 0.35rem 0.4rem;
+}
+
+/* Mobile Toggler */
+.glass-toggler {
+  border-color: var(--yellow);
+  border-radius: 999px;
+  padding: 0.42rem 0.72rem;
+}
+
+.glass-toggler .navbar-toggler-icon {
+  filter: invert(83%) sepia(56%) saturate(1394%) hue-rotate(355deg) brightness(103%) contrast(103%);
+}
+
+.glass-toggler:focus {
+  box-shadow: 0 0 0 0.2rem var(--yellow-tint);
+}
+
+/* Mobile Adjustments */
 @media (max-width: 991.98px) {
   .main-navbar {
-    padding: 10px 15px;
+    top: 10px;
+    margin: 10px 12px 0;
+    border-radius: 26px;
   }
 
-  .navbar-nav {
-    margin-top: 12px;
+  .navbar-collapse {
+    margin-top: 0.65rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--border-yellow);
   }
 
-  .search-form {
-    margin-top: 10px;
+  .glass-link {
+    padding: 0.52rem 0.9rem !important;
   }
 }

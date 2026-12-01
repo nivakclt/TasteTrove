@@ -1,293 +1,711 @@
 <app-header />
- 
+
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap');
- 
+  @import url('https://fonts.googleapis.com/css2?family=Lilita+One&family=Caveat:wght@600;700&family=Nunito:wght@500;600;700;800&display=swap');
+
   :host {
-    --paper: #fbfaf7;
-    --ink: #1b2420;
-    --muted: #5d6862;
-    --basil: #1f3d2e;
-    --tomato: #d6452d;
-    --stone: #e7e4dc;
+    --ink: #1e1b2e;
+    --paper: #fffdf7;
+    --surface: #ffffff;
+    --surface-subtle: #f4f1ea;
+    --border-subtle: rgba(30, 27, 46, 0.14);
+    --tomato: #ff5a3c;
+    --tomato-dark: #e0462a;
+    --butter: #ffd84d;
+    --mint: #7ee0b5;
+    --grape: #bba7ff;
+    --soft: #5c566b;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --wobble: 255px 18px 225px 18px / 18px 225px 18px 255px;
+    --wobble-2: 18px 225px 18px 255px / 255px 18px 225px 18px;
     display: block;
     background: var(--paper);
     color: var(--ink);
-    font-family: 'Figtree', system-ui, sans-serif;
+    font-family: 'Nunito', system-ui, sans-serif;
+    font-weight: 600;
+    overflow-x: hidden;
   }
- 
+
   :host h1,
   :host h2,
   :host h3 {
-    font-family: 'Bricolage Grotesque', 'Figtree', sans-serif;
-    letter-spacing: -0.02em;
+    font-family: 'Lilita One', 'Nunito', sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.01em;
   }
- 
+
+  :host .hand {
+    font-family: 'Caveat', cursive;
+    font-weight: 700;
+  }
+
   :host a:focus-visible,
   :host button:focus-visible {
-    outline: 3px solid var(--tomato);
-    outline-offset: 3px;
+    outline: 3px dashed var(--ink);
+    outline-offset: 4px;
   }
- 
-  /* ============ HERO ============ */
-  :host .hero {
-    padding: 72px 0 96px;
-    border-bottom: 1px solid var(--stone);
-  }
- 
-  :host .hero h1 {
-    font-size: clamp(2.6rem, 5.4vw, 4.4rem);
-    font-weight: 800;
-    line-height: 1.04;
-    max-width: 14ch;
-    margin-bottom: 20px;
-  }
- 
-  :host .hero-lead {
-    color: var(--muted);
-    font-size: 1.125rem;
-    line-height: 1.65;
-    max-width: 46ch;
-    margin-bottom: 32px;
-  }
- 
+
+  :host svg { display: block; overflow: visible; }
+
+  /* ============ HERO BUTTONS (UNCHANGED) ============ */
   :host .btn-main,
   :host .btn-ghost {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    border-radius: 10px;
-    font-weight: 600;
-    font-size: 0.95rem;
-    padding: 13px 24px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    padding: 13px 28px;
+    border: 3px solid var(--ink);
+    border-radius: var(--wobble);
     text-decoration: none;
-    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    cursor: pointer;
+    box-shadow: 4px 5px 0 var(--ink);
+    background-repeat: no-repeat;
+    background-position: left center;
+    background-size: 0% 100%;
+    transition:
+      background-size 0.5s var(--ease),
+      color 0.3s ease,
+      transform 0.4s var(--spring),
+      box-shadow 0.4s var(--ease);
   }
- 
-  :host .btn-main {
-    background: var(--basil);
-    color: #fff;
-    border: 1px solid var(--basil);
-  }
- 
-  :host .btn-main:hover {
-    background: var(--tomato);
-    border-color: var(--tomato);
-    color: #fff;
-  }
- 
-  :host .btn-ghost {
-    background: transparent;
-    color: var(--ink);
-    border: 1px solid #c9c5ba;
-  }
- 
+
+  :host .btn-main  { color: #fff; margin-right: 14px; margin-bottom: 12px;
+                     background-color: var(--tomato); background-image: linear-gradient(var(--ink), var(--ink)); }
+  :host .btn-ghost { color: var(--ink); margin-bottom: 12px;
+                     background-color: #fff; background-image: linear-gradient(var(--butter), var(--butter)); }
+
+  :host .btn-main:hover,
   :host .btn-ghost:hover {
-    border-color: var(--ink);
+    background-size: 100% 100%;
+    transform: translate(-2px, -4px) rotate(-1.5deg);
+    box-shadow: 7px 9px 0 var(--ink);
   }
- 
+
+  :host .btn-main:active,
+  :host .btn-ghost:active {
+    transform: translate(4px, 5px) scale(0.97);
+    box-shadow: 0 0 0 var(--ink);
+  }
+
+  /* ============ HERO (UNCHANGED) ============ */
+  :host .hero {
+    position: relative;
+    padding: 72px 0 96px;
+    background:
+      radial-gradient(rgba(30, 27, 46, 0.16) 1.6px, transparent 1.7px) 0 0 / 24px 24px,
+      var(--paper);
+    border-bottom: 3px solid var(--ink);
+  }
+
+  :host .hero h1 {
+    position: relative;
+    font-size: clamp(2.8rem, 6vw, 4.9rem);
+    line-height: 1.03;
+    max-width: 13ch;
+    margin-bottom: 22px;
+    animation: rise 0.9s 0.1s var(--ease) both;
+  }
+
+  :host .scribble {
+    position: relative;
+    display: inline-block;
+  }
+
+  :host .scribble svg {
+    position: absolute;
+    left: -2%;
+    bottom: -0.14em;
+    width: 104%;
+    height: 0.34em;
+  }
+
+  :host .scribble path {
+    fill: none;
+    stroke: var(--tomato);
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw 1.1s 0.9s var(--ease) forwards;
+  }
+
+  :host .hero-lead {
+    font-size: 1.15rem;
+    line-height: 1.65;
+    max-width: 44ch;
+    margin-bottom: 30px;
+    color: var(--soft);
+    animation: rise 0.9s 0.25s var(--ease) both;
+  }
+
+  :host .hero .d-flex { animation: rise 0.9s 0.4s var(--ease) both; }
+
   :host .hero-facts {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px 28px;
-    margin: 36px 0 0;
+    gap: 12px;
+    margin: 26px 0 0;
     padding: 0;
     list-style: none;
-    color: var(--muted);
-    font-size: 0.92rem;
+    font-size: 0.9rem;
+    font-weight: 800;
+    animation: rise 0.9s 0.55s var(--ease) both;
   }
- 
-  :host .hero-facts i {
-    color: var(--basil);
-    margin-right: 8px;
+
+  :host .hero-facts li {
+    background: #fff;
+    border: 2.5px solid var(--ink);
+    border-radius: var(--wobble);
+    padding: 7px 18px;
   }
- 
-  /* The one memorable element: pizza on a tomato disc */
+
+  :host .hero-facts li:nth-child(2) { background: var(--mint); transform: rotate(1.5deg); }
+  :host .hero-facts i { margin-right: 8px; }
+
+  :host .sparkle {
+    position: absolute;
+    width: 26px;
+    height: 26px;
+    animation: twinkle 3s ease-in-out infinite;
+  }
+  :host .sparkle path { fill: var(--butter); stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; }
+  :host .sp1 { top: 14%; left: 47%; }
+  :host .sp2 { top: 70%; left: 44%; animation-delay: 0.9s; width: 20px; height: 20px; }
+  :host .sp3 { top: 10%; right: 6%; animation-delay: 1.7s; width: 32px; height: 32px; }
+
+  /* ============ PIZZA STAGE (UNCHANGED) ============ */
   :host .pizza-stage {
     position: relative;
     display: grid;
     place-items: center;
-    perspective: 1000px;
+    min-height: 460px;
   }
- 
-  :host .pizza-stage::before {
-    content: '';
+
+  :host .blob {
     position: absolute;
-    width: min(88%, 460px);
+    width: min(82%, 410px);
     aspect-ratio: 1;
-    border-radius: 50%;
-    background: var(--tomato);
+    background: var(--butter);
+    border: 3px solid var(--ink);
+    box-shadow: 8px 9px 0 var(--ink);
+    border-radius: 58% 42% 52% 48% / 48% 56% 44% 52%;
+    animation:
+      blob-in 0.9s 0.1s var(--spring) both,
+      morph 9s 1s ease-in-out infinite;
   }
- 
-  :host .pizza-stage::after {
-    content: '';
+
+  :host .ring {
     position: absolute;
     width: min(100%, 520px);
     aspect-ratio: 1;
-    border-radius: 50%;
-    border: 1px solid var(--basil);
-    opacity: 0.35;
+    animation: ring-in 1s 0.6s var(--ease) both, spin 40s linear infinite;
   }
- 
+  :host .ring circle {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-dasharray: 2 14;
+    opacity: 0.55;
+  }
+
   :host #imgpizza {
     position: relative;
-    z-index: 1;
-    width: min(92%, 430px);
+    z-index: 2;
+    width: min(86%, 390px);
     cursor: pointer;
-    transform-style: preserve-3d;
-    filter: drop-shadow(0 22px 22px rgba(27, 36, 32, 0.35));
-    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    filter: drop-shadow(5px 7px 0 var(--ink));
+    animation:
+      pizza-drop 1.1s 0.35s var(--spring) both,
+      bob 4s 1.6s ease-in-out infinite;
+    transition: transform 0.6s var(--spring);
   }
- 
-  :host #imgpizza:hover {
-    transform: translateY(-10px) rotateZ(8deg) scale(1.04);
+
+  :host #imgpizza:hover  { transform: rotate(16deg) scale(1.07); }
+  :host #imgpizza:active { transform: rotate(-12deg) scale(0.93); }
+
+  :host .orbit {
+    position: absolute;
+    z-index: 3;
+    width: min(96%, 490px);
+    aspect-ratio: 1;
+    pointer-events: none;
+    animation: orbit 28s linear infinite;
   }
- 
-  /* ============ RECIPES ============ */
+
+  :host .topping {
+    position: absolute;
+    font-size: 2.3rem;
+    line-height: 1;
+    animation: counter 28s linear infinite;
+  }
+  :host .t1 { top: -2%;  left: 46%; }
+  :host .t2 { top: 46%;  right: -3%; }
+  :host .t3 { bottom: -2%; left: 46%; }
+  :host .t4 { top: 46%;  left: -3%; }
+
+  :host .note-hand {
+    position: absolute;
+    z-index: 4;
+    right: 2%;
+    bottom: 4%;
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    font-size: 1.7rem;
+    transform: rotate(-6deg);
+    animation: rise 0.9s 1.8s var(--ease) both;
+  }
+  :host .note-hand svg { width: 54px; height: 44px; }
+  :host .note-hand path {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw 0.9s 2.2s var(--ease) forwards;
+  }
+
+  /* ============ HIGH-CONTRAST RIBBON ============ */
+  :host .marquee {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  :host .marquee-track {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px 18px;
+    max-width: 1140px;
+    margin: 0 auto;
+  }
+
+  :host .marquee-track span:nth-child(n+9) {
+    display: none;
+  }
+
+  :host .marquee-track span {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.78rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--paper);
+  }
+  :host .marquee-track span:nth-child(even) {
+    color: var(--butter);
+    font-size: 0.72rem;
+  }
+
+  /* ============ MINIMAL PROFESSIONAL RECIPES WITH CONTRAST ACCENTS ============ */
   :host .recipes {
-    padding: 88px 0 104px;
+    padding: 84px 0 96px;
+    background: var(--paper);
   }
- 
+
+  :host .recipes-head {
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--ink);
+  }
+
   :host .recipes-head h2 {
-    font-size: clamp(1.8rem, 3vw, 2.4rem);
-    font-weight: 700;
-    margin: 0 0 6px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.7rem, 2.9vw, 2.2rem);
+    letter-spacing: -0.02em;
+    margin: 0 0 4px;
+    color: var(--ink);
   }
- 
   :host .recipes-head p {
-    color: var(--muted);
+    color: var(--soft);
+    font-weight: 600;
+    font-size: 0.98rem;
     margin: 0;
   }
- 
+
   :host .link-all {
-    color: var(--basil);
-    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.88rem;
     text-decoration: none;
-    border-bottom: 2px solid var(--stone);
-    padding-bottom: 2px;
-    transition: border-color 0.2s ease;
+    background: var(--ink);
+    border: 1.5px solid var(--ink);
+    border-radius: 8px;
+    padding: 9px 18px;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
   }
- 
   :host .link-all:hover {
+    background: var(--tomato);
     border-color: var(--tomato);
+    color: #fff;
+    transform: translateY(-2px);
   }
- 
+
   :host .recipe-card {
     display: flex;
     flex-direction: column;
     height: 100%;
-    background: #fff;
-    border: 1px solid var(--stone);
+    background: var(--surface);
+    border: 1.5px solid var(--border-subtle);
     border-radius: 14px;
     overflow: hidden;
-    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: 0 6px 18px rgba(30, 27, 46, 0.06);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
   }
- 
+
   :host .recipe-card:hover {
-    border-color: var(--basil);
-    box-shadow: 0 14px 30px -18px rgba(31, 61, 46, 0.45);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 26px rgba(30, 27, 46, 0.12);
+    border-color: var(--ink);
   }
- 
+
   :host .recipe-img {
     position: relative;
     aspect-ratio: 4 / 3;
-    background: var(--stone);
+    background: var(--ink);
+    border-bottom: 1.5px solid var(--border-subtle);
     overflow: hidden;
   }
- 
+
   :host .recipe-img img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    contrast: 1.08;
+    saturate: 1.18;
     display: block;
-    transition: transform 0.5s ease;
+    transition: transform 0.35s ease;
   }
- 
   :host .recipe-card:hover .recipe-img img {
     transform: scale(1.04);
   }
- 
+
   :host .recipe-tag {
     position: absolute;
-    top: 12px;
-    left: 12px;
-    background: #fff;
-    color: var(--basil);
-    font-size: 0.78rem;
-    font-weight: 600;
-    padding: 4px 11px;
+    top: 10px;
+    left: 10px;
+    z-index: 1;
+    background: var(--ink);
+    color: var(--butter);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 4px 10px;
     border-radius: 6px;
   }
- 
+
   :host .recipe-body {
     display: flex;
     flex-direction: column;
     flex-grow: 1;
-    padding: 20px;
+    padding: 18px 20px 20px;
   }
- 
+
   :host .recipe-meta {
     display: flex;
-    gap: 16px;
-    margin-bottom: 10px;
-    color: var(--muted);
-    font-size: 0.84rem;
+    gap: 14px;
+    margin-bottom: 8px;
+    color: var(--soft);
+    font-size: 0.8rem;
+    font-weight: 800;
   }
- 
   :host .recipe-meta i {
     color: var(--tomato);
     margin-right: 5px;
   }
- 
+
   :host .recipe-title {
-    font-size: 1.2rem;
-    font-weight: 700;
-    margin: 0 0 8px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 1.16rem;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin: 0 0 6px;
   }
- 
   :host .recipe-desc {
-    color: var(--muted);
-    font-size: 0.93rem;
-    line-height: 1.6;
+    color: var(--soft);
+    font-weight: 500;
+    font-size: 0.9rem;
+    line-height: 1.55;
     margin: 0 0 18px;
     flex-grow: 1;
   }
- 
+
   :host .recipe-link {
-    color: var(--basil);
-    font-weight: 600;
-    font-size: 0.92rem;
+    align-self: flex-start;
+    color: var(--ink);
+    font-weight: 800;
+    font-size: 0.85rem;
     text-decoration: none;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 7px 14px;
+    transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
   }
- 
   :host .recipe-link:hover {
-    color: var(--tomato);
+    background: var(--tomato);
+    border-color: var(--tomato);
+    color: #fff;
   }
- 
+
+  /* ============ CONTRAST DARK EDITORIAL BANNER ============ */
+  :host .banner {
+    position: relative;
+    margin-top: 72px;
+    padding: 50px 32px;
+    text-align: center;
+    background: var(--ink);
+    color: #fff;
+    border: 1px solid var(--ink);
+    border-radius: 16px;
+    box-shadow: 0 12px 28px rgba(30, 27, 46, 0.14);
+  }
+
+  :host .banner h2 {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.65rem, 3vw, 2.25rem);
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+    color: #fff;
+  }
+  :host .banner p {
+    max-width: 46ch;
+    margin: 0 auto 24px;
+    font-size: 0.98rem;
+    font-weight: 500;
+    color: rgba(255, 253, 247, 0.82);
+    line-height: 1.6;
+  }
+
+  :host .banner-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.92rem;
+    padding: 12px 26px;
+    color: #fff;
+    background: var(--tomato);
+    border: 1px solid var(--tomato);
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background-color 0.18s ease, transform 0.18s ease;
+  }
+  :host .banner-btn:hover {
+    background: var(--tomato-dark);
+    border-color: var(--tomato-dark);
+    color: #fff;
+    transform: translateY(-2px);
+  }
+
+  :host .banner .doodle-star {
+    display: none;
+  }
+
+  /* ============ MINIMAL APP SHOWCASE WITH CONTRAST ACCENT ============ */
+  :host .app-box {
+    margin-top: 40px;
+    padding: 40px 36px;
+    background: var(--surface);
+    border: 1.5px solid var(--border-subtle);
+    border-radius: 16px;
+  }
+
+  :host .app-box h2 {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.55rem, 2.8vw, 2.05rem);
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+  :host .app-box p {
+    max-width: 42ch;
+    color: var(--soft);
+    font-weight: 500;
+    font-size: 0.96rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+
+  :host .btn-app {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.9rem;
+    padding: 11px 22px;
+    color: #fff;
+    background: var(--ink);
+    border: 1px solid var(--ink);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.18s ease, border-color 0.18s ease;
+  }
+  :host .btn-app:hover {
+    background: var(--tomato);
+    border-color: var(--tomato);
+  }
+
+  :host .phone-wrap {
+    position: relative;
+    width: 164px;
+    margin: 0 auto;
+  }
+
+  :host .phone {
+    position: relative;
+    width: 164px;
+    height: 276px;
+    background: var(--ink);
+    color: var(--butter);
+    border: 3px solid var(--ink);
+    border-radius: 28px;
+    display: grid;
+    place-items: center;
+    font-size: 3.1rem;
+  }
+  :host .phone::before {
+    content: '';
+    position: absolute;
+    top: 11px;
+    width: 42px;
+    height: 5px;
+    border-radius: 5px;
+    background: rgba(255, 253, 247, 0.35);
+  }
+
+  :host .float {
+    display: none;
+  }
+
+  /* ============ MINIMAL TESTIMONIAL ============ */
+  :host .note {
+    position: relative;
+    max-width: 34rem;
+    margin: 40px auto 0;
+    background: var(--surface);
+    border: 1.5px solid var(--border-subtle);
+    border-left: 4px solid var(--tomato);
+    border-radius: 14px;
+    padding: 6px 10px;
+  }
+  :host .note .card-title {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.98rem;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  :host .note .card-text {
+    color: var(--soft);
+    font-weight: 500;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    margin: 0;
+  }
+  :host .stars {
+    display: flex;
+    gap: 3px;
+    margin-bottom: 8px;
+  }
+  :host .stars svg {
+    width: 15px;
+    height: 15px;
+  }
+  :host .stars path {
+    fill: var(--tomato);
+    stroke: none;
+  }
+
+  /* ============ HERO KEYFRAMES (UNCHANGED) ============ */
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(26px); }
+    to   { opacity: 1; transform: none; }
+  }
+  @keyframes draw      { to { stroke-dashoffset: 0; } }
+  @keyframes blob-in   { from { transform: scale(0) rotate(-30deg); } to { transform: scale(1) rotate(0); } }
+  @keyframes ring-in   { from { opacity: 0; scale: 0.6; } to { opacity: 1; scale: 1; } }
+  @keyframes morph {
+    0%, 100% { border-radius: 58% 42% 52% 48% / 48% 56% 44% 52%; }
+    33%      { border-radius: 44% 56% 46% 54% / 56% 44% 56% 44%; }
+    66%      { border-radius: 52% 48% 58% 42% / 42% 54% 46% 58%; }
+  }
+  @keyframes pizza-drop {
+    0%   { transform: translateY(-460px) rotate(-60deg) scale(0.8); opacity: 0; }
+    60%  { opacity: 1; }
+    100% { transform: none; opacity: 1; }
+  }
+  @keyframes bob   { 0%, 100% { translate: 0 0; } 50% { translate: 0 -12px; } }
+  @keyframes spin  { to { rotate: 360deg; } }
+  @keyframes orbit { to { rotate: 360deg; } }
+  @keyframes counter { to { rotate: -360deg; } }
+  @keyframes twinkle {
+    0%, 100% { transform: scale(0.7) rotate(0); opacity: 0.6; }
+    50%      { transform: scale(1.2) rotate(25deg); opacity: 1; }
+  }
+
+  /* ============ MOTION + MOBILE ============ */
   @media (prefers-reduced-motion: reduce) {
-    :host * {
+    :host *,
+    :host *::before {
+      animation: none !important;
       transition: none !important;
     }
+    :host .scribble path,
+    :host .note-hand path { stroke-dashoffset: 0; }
   }
- 
+
   @media (max-width: 767px) {
-    :host .hero {
-      padding: 48px 0 64px;
-    }
-    :host .recipes {
-      padding: 64px 0 72px;
-    }
+    :host .hero { padding: 44px 0 72px; }
+    :host .pizza-stage { min-height: 360px; }
+    :host .topping { font-size: 1.8rem; }
+    :host .recipes { padding: 56px 0 72px; }
+    :host .banner,
+    :host .app-box { padding: 28px 20px; }
+    :host .sp1, :host .sp2 { display: none; }
   }
 </style>
- 
+
 <main>
-  <!-- Hero -->
+  <!-- Hero (Animated Theme) -->
   <section class="hero">
+    <svg class="sparkle sp1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1C13 8 16 11 23 12C16 13 13 16 12 23C11 16 8 13 1 12C8 11 11 8 12 1Z"/></svg>
+    <svg class="sparkle sp2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1C13 8 16 11 23 12C16 13 13 16 12 23C11 16 8 13 1 12C8 11 11 8 12 1Z"/></svg>
+    <svg class="sparkle sp3" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1C13 8 16 11 23 12C16 13 13 16 12 23C11 16 8 13 1 12C8 11 11 8 12 1Z"/></svg>
+
     <div class="container">
       <div class="row align-items-center g-5">
- 
+
         <div class="col-12 col-lg-6">
-          <h1>Cook something worth sitting down for.</h1>
+          <h1>
+            Cook something worth
+            <span class="scribble">sitting down
+              <svg viewBox="0 0 240 24" preserveAspectRatio="none" aria-hidden="true">
+                <path pathLength="1" d="M4 14C30 4 52 22 82 11S132 3 162 13S212 22 236 8"/>
+              </svg>
+            </span>
+            for.
+          </h1>
           <p class="hero-lead">
             TasteTrove collects tested recipes for weeknight dinners and weekend projects, each with
             clear steps, honest timings, and ingredients you can find at a regular store.
@@ -301,24 +719,47 @@
             <li><i class="fa-solid fa-list-check"></i>Step-by-step instructions</li>
           </ul>
         </div>
- 
+
         <div class="col-12 col-lg-6 pizza-stage mt-5">
+          <div class="blob"></div>
+          <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48"/></svg>
+
+          <div class="orbit" aria-hidden="true">
+            <span class="topping t1">🍅</span>
+            <span class="topping t2">🌿</span>
+            <span class="topping t3">🧀</span>
+            <span class="topping t4">🍄</span>
+          </div>
+
           <img
             id="imgpizza"
             src="https://www.freeiconspng.com/uploads/pizza-png-15.png"
             alt="A freshly baked pizza"
             class="img-fluid"
           />
+
+          <div class="note-hand hand" aria-hidden="true">
+            <span>fresh out of the oven!</span>
+            <svg viewBox="0 0 54 44"><path pathLength="1" d="M4 6C20 2 38 10 44 34M44 34L35 27M44 34L47 22"/></svg>
+          </div>
         </div>
- 
+
       </div>
     </div>
   </section>
- 
-  <!-- Trending recipes -->
+
+  <!-- Contrast Strip -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Margherita</span><span>✦</span><span>Alfredo</span><span>✦</span><span>Chipotle tacos</span><span>✦</span><span>Lava cake</span><span>✦</span>
+      <span>Margherita</span><span>✦</span><span>Alfredo</span><span>✦</span><span>Chipotle tacos</span><span>✦</span><span>Lava cake</span><span>✦</span>
+    </div>
+  </div>
+
+  <!-- Trending recipes (Minimal Professional + Contrast Images) -->
   <section class="recipes" id="trending">
     <div class="container">
- 
+
       <div class="recipes-head d-flex flex-wrap justify-content-between align-items-end gap-3 mb-5">
         <div>
           <h2>Trending recipes</h2>
@@ -326,14 +767,14 @@
         </div>
         <a routerLink="/recipes" href="/recipes" class="link-all">View all recipes</a>
       </div>
- 
+
       <div class="row g-4">
- 
-        <div class="col-12 col-md-6 col-lg-3">
+
+        <div class="col-12 col-md-6 col-lg-3 reveal">
           <article class="recipe-card">
             <div class="recipe-img">
               <span class="recipe-tag">Pizza</span>
-              <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80" alt="Margherita pizza" loading="lazy" />
+              <img src="https://cdn.babyseo.ai/images/foodshot.ai/pizza-photography-guide/pizza-photography-neapolitan-overhead-hero.webp" alt="Overhead shot of a blistered Neapolitan Margherita pizza with fresh basil on dark stone" loading="lazy" />
             </div>
             <div class="recipe-body">
               <div class="recipe-meta">
@@ -346,12 +787,12 @@
             </div>
           </article>
         </div>
- 
-        <div class="col-12 col-md-6 col-lg-3">
+
+        <div class="col-12 col-md-6 col-lg-3 reveal">
           <article class="recipe-card">
             <div class="recipe-img">
               <span class="recipe-tag">Pasta</span>
-              <img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=600&q=80" alt="Roasted garlic alfredo" loading="lazy" />
+              <img src="https://media.istockphoto.com/id/1451111530/photo/creamy-alfredo-pasta-with-chicken-mushrooms-and-parmesan-cheese-healthy-italian-food.jpg?s=612x612&w=0&k=20&c=MhHgRTw5-zoej97Hq__NbSfHFVtcvmsawZqpkky4Pwo=" alt="Creamy parmesan pasta with mushrooms and herbs in a dark bowl" loading="lazy" />
             </div>
             <div class="recipe-body">
               <div class="recipe-meta">
@@ -364,12 +805,12 @@
             </div>
           </article>
         </div>
- 
-        <div class="col-12 col-md-6 col-lg-3">
+
+        <div class="col-12 col-md-6 col-lg-3 reveal">
           <article class="recipe-card">
             <div class="recipe-img">
               <span class="recipe-tag">Mexican</span>
-              <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=600&q=80" alt="Smoky chipotle tacos" loading="lazy" />
+              <img src="https://cdn.babyseo.ai/images/foodshot.ai/mexican-food-photography/mexican-food-photography-hero-spread-tacos-birria-salsa.webp" alt="Vibrant spread of street tacos with salsas, lime wedges, and fresh cilantro" loading="lazy" />
             </div>
             <div class="recipe-body">
               <div class="recipe-meta">
@@ -382,12 +823,12 @@
             </div>
           </article>
         </div>
- 
-        <div class="col-12 col-md-6 col-lg-3">
+
+        <div class="col-12 col-md-6 col-lg-3 reveal">
           <article class="recipe-card">
             <div class="recipe-img">
               <span class="recipe-tag">Dessert</span>
-              <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=600&q=80" alt="Molten chocolate lava cake" loading="lazy" />
+              <img src="https://www.tasteofhome.com/wp-content/uploads/2018/01/Lava-Chocolate-Cakes_EXPS_TOHFM25_43967_P2_MD_01_03_3b.jpg" alt="Warm chocolate lava cake with melted center and berries on a dark plate" loading="lazy" />
             </div>
             <div class="recipe-body">
               <div class="recipe-meta">
@@ -400,55 +841,53 @@
             </div>
           </article>
         </div>
- 
+
       </div>
-<!-- Banner -->
-<div class="banner mt-5 rounded-lg">
-  <div class="banner-child">
-    <h1>50+ Quick & Delicious Recipes</h1>
-    <p>
-      Discover easy, flavorful meals made with simple
-      ingredients and a little love.
-    </p>
-    <a href="#recipes" class="banner-btn">
-      Explore Recipes
-    </a>
-  </div>
-</div>
-<!-- Download App -->
-<div class="mt-4 rounded-lg bg-success container-fluid text-light my-2 p-4">
-  <div class="row align-items-center">
-    <div class="col-sm-12 col-md-6">
-      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSbXgks8EmedeQjhU9-UWEriASQXT1M9uh1z0qc-DhoGg&s=10"
-           alt="Application preview"
-           class="img-fluid">
-    </div>
 
-    <div class="col-sm-12 col-md-6 d-flex flex-column
-                justify-content-center">
-      <h1>Download Application</h1>
-      <p style="text-align: justify;">
-        Download our application to explore recipes,
-        save your favorites, and enjoy cooking on the go.
-      </p>
-      <button class="btn ">
-        <i class="fa-solid fa-download"></i> 
-      </button>
-    </div>
-  </div>
-</div>
+      <!-- Contrast Banner -->
+      <div class="banner reveal">
+        <h2>50+ Quick &amp; Delicious Recipes</h2>
+        <p>Discover easy, flavorful meals made with simple ingredients and tested steps.</p>
+        <a routerLink="/recipes" href="/recipes" class="banner-btn">Explore recipes</a>
+      </div>
 
-<!-- User Testimonial -->
-<div class="card my-3 mt-4 shadow rounded-lg" style="width: 18rem;">
-  <div class="card-body">
-    <h5 class="card-title">Happy Customer</h5>
-    <p class="card-text">
-      This application makes finding recipes easy
-      and enjoyable.
-    </p></div>
-</div>
+      <!-- Download App -->
+      <div class="app-box container-fluid reveal">
+        <div class="row align-items-center g-4">
+          <div class="col-sm-12 col-md-6">
+            <div class="phone-wrap" aria-hidden="true">
+              <div class="phone"><span>🍕</span></div>
+            </div>
+          </div>
+          <div class="col-sm-12 col-md-6 d-flex flex-column justify-content-center">
+            <h2>Download the app</h2>
+            <p>Save your favorite recipes and cook on the go, hands free.</p>
+            <div>
+              <button class="btn-app" type="button">
+                <i class="fa-solid fa-download"></i> Get the app
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- User Testimonial -->
+      <div class="card note reveal">
+        <div class="card-body">
+          <div class="stars" aria-label="5 out of 5 stars">
+            <svg viewBox="0 0 24 24"><path d="M12 1C13 8 16 11 23 12C16 13 13 16 12 23C11 16 8 13 1 12C8 11 11 8 12 1Z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 1C13 8 16 11 23 12C16 13 13 16 12 23C11 16 8 13 1 12C8 11 11 8 12 1Z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 1C13 8 16 11 23 12C16 13 13 16 12 23C11 16 8 13 1 12C8 11 11 8 12 1Z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 1C13 8 16 11 23 12C16 13 13 16 12 23C11 16 8 13 1 12C8 11 11 8 12 1Z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 1C13 8 16 11 23 12C16 13 13 16 12 23C11 16 8 13 1 12C8 11 11 8 12 1Z"/></svg>
+          </div>
+          <h3 class="card-title">Happy cook</h3>
+          <p class="card-text">This application makes finding recipes easy and enjoyable.</p>
+        </div>
+      </div>
+
     </div>
   </section>
 </main>
- 
+
 <app-footer />

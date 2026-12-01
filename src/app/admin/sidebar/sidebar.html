@@ -1,1 +1,80 @@
-<p>sidebar works!</p>
+
+<aside class="admin-sidebar">
+
+    <div class="sidebar-brand">
+        <div class="brand-icon">C.</div>
+
+        <div class="brand-text">
+            <h2>TasteTrove</h2>
+            <span>ADMIN STUDIO</span>
+        </div>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <div class="sidebar-section">
+        <span class="sidebar-label">WORKSPACE</span>
+
+        <ul class="sidebar-menu">
+
+            <li>
+                <a routerLink="/admin" routerLinkActive="active"
+                   [routerLinkActiveOptions]="{exact: true}">
+                    <span class="menu-icon">⌂</span>
+                    <span>Dashboard</span>
+                    <span class="menu-arrow">↗</span>
+                </a>
+            </li>
+
+            <li>
+                <a routerLink="/admin/recipes" routerLinkActive="active">
+                    <span class="menu-icon">✿</span>
+                    <span>Recipes</span>
+                    <span class="menu-arrow">↗</span>
+                </a>
+            </li>
+
+            <li>
+                <a routerLink="/admin/downloads" routerLinkActive="active">
+                    <span class="menu-icon">↓</span>
+                    <span>Downloads</span>
+                    <span class="menu-arrow">↗</span>
+                </a>
+            </li>
+
+            <li>
+                <a routerLink="/admin/users" routerLinkActive="active">
+                    <span class="menu-icon">♙</span>
+                    <span>Users</span>
+                    <span class="menu-arrow">↗</span>
+                </a>
+            </li>
+
+            <li>
+                <a routerLink="/admin/feedbacks" routerLinkActive="active">
+                    <span class="menu-icon">✳</span>
+                    <span>Feedbacks</span>
+                    <span class="menu-arrow">↗</span>
+                </a>
+            </li>
+
+        </ul>
+    </div>
+
+    <div class="sidebar-bottom">
+
+        <div class="sidebar-note">
+            <span class="note-icon">✦</span>
+            <p>Good food brings people together.</p>
+            <span>THE TASTE TROVE PHILOSOPHY</span>
+        </div>
+
+        <div class="sidebar-divider"></div>
+
+        <div class="sidebar-version">
+            TasteTrove © 2026
+        </div>
+
+    </div>
+
+</aside>
