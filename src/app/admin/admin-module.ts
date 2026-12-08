@@ -3,15 +3,28 @@ import { CommonModule } from '@angular/common';
 
 import { AdminRoutingModule } from './admin-routing-module';
 import { Dashboard } from './dashboard/dashboard';
-import { Downloads } from './downloads/downloads';
 import { Recipes } from './recipes/recipes';
-import { Managerecipes } from './managerecipes/managerecipes';
-import { Feedback } from './feedback/feedback';
 import { Users } from './users/users';
+import { Feedback } from './feedback/feedback';
+import { Downloads } from './downloads/downloads';
 import { Sidebar } from './sidebar/sidebar';
+import { Managerecipes } from './managerecipes/managerecipes';
+import { Router, RouterLink } from '@angular/router';
 
 @NgModule({
-  declarations: [Dashboard, Downloads, Recipes, Managerecipes, Feedback, Users, Sidebar],
-  imports: [CommonModule, AdminRoutingModule],
+  declarations: [
+    Dashboard,
+    Recipes,
+    Users,
+    Feedback,
+    Downloads,
+    Sidebar,
+    Managerecipes
+  ],
+  imports: [
+    CommonModule,
+    AdminRoutingModule,
+    RouterLink
+  ]
 })
-export class AdminModule {}
+export class AdminModule { }

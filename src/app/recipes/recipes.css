@@ -7,7 +7,6 @@
   --yellow: #ffd426;
   --yellow-hover: #f2c100;
   --yellow-tint: rgba(255, 212, 38, 0.16);
-  --bg: #eef1f9;
   --surface: #ffffff;
   --surface-muted: #f4f6fc;
   --text-secondary: #3c436b;
@@ -23,7 +22,7 @@
 .recipes-page {
   min-height: 100vh;
   padding: 28px 16px 48px;
-  background-color: var(--bg);
+  background-color: var(--surface);
 }
 
 .recipes-container {

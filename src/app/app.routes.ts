@@ -24,7 +24,7 @@ export const routes: Routes = [
     {path:'contact',component:Contact},
     {path:'profile',component:Profile},
     {path:'saved',component:SavedRecipes},
-    {path:'login',component:Login},
-    {path:'register',component:Register},
+    {path:'signin',component:Login},
+    {path:'signup',component:Register},
     {path:'**',component:Pnf},
 ];
